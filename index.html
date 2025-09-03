@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة القصر الحديث | التجارة العامة والمقاولات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2d3748;
+            --accent-color: #e9b949;
+            --light-color: #f8f9fa;
+            --dark-color: #2d3748;
+            --success-color: #38a169;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+            .logo h1 {
+                font-size: 1.5rem;
+                margin-right: 10px;
+            }
+
+            .logo img {
+                height: 50px;
+            }
+
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+            nav ul li {
+                margin-left: 1.5rem;
+            }
+
+                nav ul li a {
+                    color: white;
+                    text-decoration: none;
+                    font-weight: 500;
+                    transition: var(--transition);
+                    padding: 0.5rem;
+                    border-radius: 4px;
+                }
+
+                    nav ul li a:hover,
+                    nav ul li a.active {
+                        background-color: rgba(255, 255, 255, 0.1);
+                        color: var(--accent-color);
+                    }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.8), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+        }
+
+            .hero h2 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+                max-width: 800px;
+                margin: 0 auto 2rem;
+            }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background-color: #d4a63a;
+                transform: translateY(-3px);
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            }
+
+        /* Sections */
+        .section {
+            padding: 3rem 0;
+            display: none;
+        }
+
+            .section.active {
+                display: block;
+                animation: fadeIn 0.5s ease;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 3px;
+                background-color: var(--accent-color);
+            }
+
+        /* Home Section */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            }
+
+        .feature-img {
+            height: 200px;
+            background-color: #ddd;
+            background-position: center;
+            background-size: cover;
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+            .feature-content h3 {
+                color: var(--primary-color);
+                margin-bottom: 0.5rem;
+            }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-img {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+            .about-img img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        .about-text h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+
+        /* Services Section */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+            .service-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+            .contact-info h3 {
+                margin-bottom: 1.5rem;
+                color: var(--accent-color);
+            }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-left: 1rem;
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 0.5rem;
+                font-weight: 500;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 3rem 0 1rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+            .footer-column h3::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 50px;
+                height: 2px;
+                background-color: var(--accent-color);
+            }
+
+        .footer-column p,
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+            .footer-column a:hover {
+                color: var(--accent-color);
+                padding-right: 5px;
+            }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+            .social-links a {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background-color: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                transition: var(--transition);
+            }
+
+                .social-links a:hover {
+                    background-color: var(--accent-color);
+                    color: var(--dark-color);
+                }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-img {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+
+            nav {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background-color: var(--primary-color);
+                transition: var(--transition);
+                padding: 2rem;
+            }
+
+                nav.active {
+                    right: 0;
+                }
+
+                nav ul {
+                    flex-direction: column;
+                }
+
+                    nav ul li {
+                        margin: 1rem 0;
+                    }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <h1>شركة القصر الحديث</h1>
+                </div>
+                <button class="nav-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                        <li><a href="#about" class="nav-link">عن الشركة</a></li>
+                        <li><a href="#services" class="nav-link">خدماتنا</a></li>
+                        <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h2>شركة القصر الحديث للتجارة العامة والمقاولات</h2>
+                    <p>شركة رائدة في مجال التجارة العامة والمقاولات بدولة الكويت، نقدم خدمات متكاملة بجودة عالية وتكاليف تنافسية</p>
+                    <a href="#contact" class="btn">اتصل بنا الآن</a>
+                </div>
+            </div>
+
+            <div class="container">
+                <h2 class="section-title">لماذا تختار شركة القصر الحديث؟</h2>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="feature-content">
+                            <h3>خبرة طويلة</h3>
+                            <p>تأسست شركتنا عام 1999، ونمتلك خبرة واسعة في مجال التجارة العامة والمقاولات.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="feature-content">
+                            <h3>جودة عالية</h3>
+                            <p>نلتزم بأعلى معايير الجودة في جميع مشاريعنا وخدماتنا التي نقدمها لعملائنا.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-img" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                        <div class="feature-content">
+                            <h3>خدمة متكاملة</h3>
+                            <p>نقدم حلولاً متكاملة تشمل التصميم، التنفيذ، والتسليم بمستوى يلبي توقعات عملائنا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <h2 class="section-title">عن شركتنا</h2>
+                <div class="about-content">
+                    <div class="about-img">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1267&q=80" alt="عن الشركة">
+                    </div>
+                    <div class="about-text">
+                        <h3>شركة القصر الحديث للتجارة العامة والمقاولات</h3>
+                        <p>تأسست شركة القصر الحديث بتاريخ 22 نوفمبر 1999، وهي من الشركات الرائدة في مجال التجارة العامة والمقاولات في دولة الكويت. تمتلك الشركة سجلاً حافلاً بالمشاريع الناجحة والشراكات الاستراتيجية مع كبرى الشركات المحلية والدولية.</p>
+                        <p>تتميز شركتنا بفريق عمل متخصص ذو كفاءة عالية، قادر على تنفيذ المشاريع بكفاءة وجودة ممتازة. نحرص على استخدام أحدث التقنيات والمواد عالية الجودة لضمان رضا عملائنا وتحقيق توقعاتهم.</p>
+                        <p>نسعى دائماً لتطوير خدماتنا وتوسيع نطاق عملنا ليشمل مختلف مجالات التجارة العامة والمقاولات، مع الحفاظ على معايير الجودة والكفاءة التي تميزنا.</p>
+                        <a href="#contact" class="btn">تواصل معنا</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="section">
+            <div class="container">
+                <h2 class="section-title">خدماتنا</h2>
+                <div class="services">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3>المقاولات العامة</h3>
+                        <p>نقدم خدمات المقاولات العامة للمشاريع السكنية والتجارية والصناعية، بدءاً من التصميم وحتى التسليم.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>الصيانة والتشغيل</h3>
+                        <p>خدمات الصيانة الدورية والطارئة للمباني والمنشآت، مع ضمان جودة الخدمة وسرعة الاستجابة.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-truck-loading"></i>
+                        </div>
+                        <h3>التجارة العامة</h3>
+                        <p>نشاط تجاري شامل لمواد البناء والإنشاء والمستلزمات الصناعية بجودة عالية وأسعار تنافسية.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-paint-roller"></i>
+                        </div>
+                        <h3>الدهانات والديكور</h3>
+                        <p>خدمات متكاملة للدهانات والديكور الداخلي والخارجي، بأحدث التصاميم والألوان.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>الخدمات الكهربائية</h3>
+                        <p>تركيب وصيانة الأنظمة الكهربائية للمباني والمنشآت وفق أعلى معايير السلامة والجودة.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-faucet"></i>
+                        </div>
+                        <h3>الخدمات الصحية</h3>
+                        <p>تنفيذ مشاريع المياه والصرف الصحي بكافه أنواعها، مع ضمان الجودة والكفاءة.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <h2 class="section-title">اتصل بنا</h2>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>معلومات الاتصال</h3>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <p>العاصمة - القبلة - شارع صلاح الدين</p>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <p>+965 15509651</p>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <p>info@alqasr-alhadith.com</p>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <p>الأحد - الخميس: 8 صباحاً - 5 مساءً</p>
+                        </div>
+                        <div class="map" style="margin-top: 20px;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3477.500366118399!2d47.97341531509529!3d29.375711982137497!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3fcf849dc0f12c81%3A0x3415fcf0e50d5c1!2sSalah%20Al-Deen%20St%2C%20Kuwait%20City!5e0!3m2!1sen!2skw!4v1659877891237!5m2!1sen!2skw" width="100%" height="200" style="border:0; border-radius: 5px;" allowfullscreen="" loading="lazy"></iframe>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3>أرسل رسالة</h3>
+                        <form id="messageForm">
+                            <div class="form-group">
+                                <label for="name">الاسم بالكامل</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">الرسالة</label>
+                                <textarea id="message" class="form-control" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>شركة القصر الحديث</h3>
+                    <p>شركة رائدة في مجال التجارة العامة والمقاولات بدولة الكويت، نقدم خدمات متكاملة بجودة عالية وتكاليف تنافسية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن الشركة</a></li>
+                        <li><a href="#services">خدماتنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul>
+                        <li><a href="#">المقاولات العامة</a></li>
+                        <li><a href="#">الصيانة والتشغيل</a></li>
+                        <li><a href="#">التجارة العامة</a></li>
+                        <li><a href="#">الدهانات والديكور</a></li>
+                        <li><a href="#">الخدمات الكهربائية</a></li>
+                        <li><a href="#">الخدمات الصحية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>معلومات الاتصال</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> العاصمة - القبلة - شارع صلاح الدين</p>
+                    <p><i class="fas fa-phone"></i> +965 15509651</p>
+                    <p><i class="fas fa-envelope"></i> info@alqasr-alhadith.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 شركة القصر الحديث للتجارة العامة والمقاولات</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>// Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const nav = document.getElementById('nav');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+
+            // Toggle mobile navigation
+            navToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+
+            // Handle navigation clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+
+                    // Add active class to clicked link
+                    this.classList.add('active');
+
+                    // Show corresponding section
+                    const target = this.getAttribute('href');
+                    document.querySelector(target).classList.add('active');
+
+                    // Close mobile nav if open
+                    nav.classList.remove('active');
+
+                    // Scroll to top
+                    window.scrollTo(0, 0);
+                });
+            });
+
+            // Handle form submission
+            const contactForm = document.getElementById('messageForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('شكراً لتواصلكم معنا! سنرد على رسالتكم في أقرب وقت ممكن.');
+                    contactForm.reset();
+                });
+            }
+        });</script>
+</body>
+</html>
